@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Вятский Иван-Чай | натуральные сборы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #2D1B3A, #1F1130, #2A1A40);
+            background-attachment: fixed;
+            color: #F9F2E7;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        @keyframes vibrantFlow {
+            0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+            50% { background-position: 100% 50%; filter: hue-rotate(5deg); }
+            100% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+        }
+
+        @keyframes floatGlow {
+            0% { box-shadow: 0 0 5px rgba(255, 80, 200, 0.3), 0 8px 20px rgba(0,0,0,0.2); }
+            100% { box-shadow: 0 0 20px rgba(210, 90, 250, 0.6), 0 12px 32px rgba(0,0,0,0.3); }
+        }
+
+        @keyframes rotateLogo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+        }
+
+        .header {
+            padding: 24px 0 16px;
+            background: rgba(20, 12, 30, 0.6);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(200, 130, 220, 0.5);
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .rotating-logo {
+            width: 90px;
+            height: 90px;
+            background: #2B1A3A;
+            border-radius: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            animation: rotateLogo 12s infinite linear;
+            box-shadow: 0 0 18px #D26AF8;
+            border: 3px solid #FFA3E0;
+        }
+        .rotating-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #F9A8FF, #D583FF, #FF78C4);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: vibrantFlow 4s linear infinite;
+        }
+        .logo-text span {
+            font-size: 18px;
+            font-weight: 400;
+            color: #EEC7FF;
+            background: none;
+        }
+        .nav a {
+            margin-left: 36px;
+            text-decoration: none;
+            font-weight: 500;
+            color: #FFE5F5;
+            font-size: 16px;
+            transition: 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+        .nav a:hover {
+            border-bottom-color: #FF8AD8;
+            color: #FFC3F0;
+            text-shadow: 0 0 5px #ff66cc;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px 80px;
+            background: linear-gradient(125deg, #2C1B42, #431E5A, #2E1948);
+            background-size: 200% 200%;
+            animation: vibrantFlow 6s ease infinite alternate;
+            border-radius: 0 0 64px 64px;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 58px;
+            font-weight: 700;
+            background: linear-gradient(125deg, #FFB3F0, #FF78C4, #D862FF);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: vibrantFlow 5s linear infinite;
+            margin-bottom: 24px;
+        }
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #F1DFF5;
+            font-weight: 400;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .intro-text {
+            background: rgba(45, 30, 60, 0.7);
+            backdrop-filter: blur(12px);
+            padding: 48px 0;
+            text-align: center;
+            border-radius: 64px;
+            margin: 48px 0;
+            border: 1px solid #C256E3;
+        }
+        .intro-text p {
+            font-size: 1.2rem;
+            max-width: 860px;
+            margin: 0 auto;
+            font-weight: 400;
+            color: #FFEDFC;
+            background: rgba(75, 40, 100, 0.7);
+            padding: 24px 32px;
+            border-radius: 60px;
+            font-style: italic;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 600;
+            margin: 60px 0 20px 0;
+            background: linear-gradient(125deg, #FFB3FA, #FF7AE0, #CE6BFF);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: vibrantFlow 4s linear infinite;
+        }
+        .section-sub {
+            text-align: center;
+            font-size: 20px;
+            color: #EAC9FF;
+            margin-bottom: 56px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 42px;
+            margin: 40px 0 40px;
+        }
+        .tea-card {
+            background: rgba(55, 35, 80, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 56px;
+            padding: 32px 28px 36px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(200, 100, 240, 0.6);
+            animation: floatGlow 3s infinite alternate;
+        }
+        .tea-card:hover {
+            transform: translateY(-10px);
+            background: rgba(75, 50, 110, 0.9);
+            border: 1.5px solid #FF97E0;
+            animation: none;
+            box-shadow: 0 28px 45px -12px #C155E6;
+        }
+
+        .tea-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFB2E6, #FF6EC7, #D676FF);
+            background-size: 180% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: vibrantFlow 6s linear infinite;
+            margin-bottom: 16px;
+            border-left: 5px solid #FC92E8;
+            padding-left: 20px;
+        }
+        .tea-desc {
+            color: #F4E4FF;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .tea-desc ul {
+            margin: 12px 0;
+            padding-left: 20px;
+        }
+        .tea-desc li {
+            margin-bottom: 6px;
+            color: #FFDFF5;
+        }
+        .tea-feature {
+            font-weight: 700;
+            color: #FFB3EA;
+            margin: 20px 0 8px;
+            font-size: 16px;
+        }
+        .order-hint {
+            background: linear-gradient(145deg, #B471E0, #9D47CC);
+            display: inline-block;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-top: 18px;
+            box-shadow: 0 2px 12px #DC83FF;
+        }
+
+        .constructor-card {
+            background: rgba(90, 55, 125, 0.85);
+            border: 2px dashed #F09CFF;
+        }
+
+        .contact-section {
+            background: rgba(45, 28, 70, 0.75);
+            backdrop-filter: blur(12px);
+            margin: 70px 0 50px;
+            padding: 48px 32px;
+            border-radius: 64px;
+            text-align: center;
+            border: 1px solid #D06AFF;
+        }
+        .contact-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 16px;
+            background: linear-gradient(125deg, #FFB3F0, #FF73C7);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .contact-item {
+            background: linear-gradient(145deg, #382A50, #241A3A);
+            padding: 12px 28px;
+            border-radius: 100px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+            color: #FFEAFB;
+            transition: 0.25s;
+            border: 1px solid #BA78E6;
+        }
+        .contact-max {
+            background: linear-gradient(125deg, #1F3C4F, #0F2C44, #2C5580);
+            background-size: 180% 180%;
+            animation: vibrantFlow 4s ease infinite;
+            border: none;
+            box-shadow: 0 0 12px #3F8EFF;
+        }
+        .contact-vk {
+            background: linear-gradient(135deg, #4C7CBF, #2A5A9E, #6C94D9);
+            background-size: 180% auto;
+            animation: vibrantFlow 5s linear infinite;
+            border: none;
+            box-shadow: 0 0 14px #5D9BFF;
+        }
+        .contact-item:hover {
+            transform: scale(1.03);
+            filter: brightness(1.08);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(170, 90, 210, 0.5);
+            font-size: 14px;
+            color: #CFB0F0;
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 46px; }
+            .section-title { font-size: 40px; }
+            .tea-title { font-size: 28px; }
+            .rotating-logo { width: 75px; height: 75px; }
+            .logo-text { font-size: 28px; }
+            .logo-text span { font-size: 16px; }
+        }
+        @media (max-width: 760px) {
+            .hero h1 { font-size: 36px; }
+            .section-title { font-size: 34px; }
+            .header-inner { flex-direction: column; text-align: center; }
+            .nav a { margin: 0 14px; }
+            .rotating-logo { width: 70px; height: 70px; }
+            .logo-text { font-size: 24px; }
+            .logo-text span { font-size: 14px; }
+            .cards-grid { gap: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo-area">
+                <div class="rotating-logo">
+                    <img src="https://sun9-3.userapi.com/s/v1/ig2/kufAdxtmA2Wo6C3cer7Eylt3plFdkqSBV_RkjrFQc18kvMMT3RxFwivbQ3nucTIpg3XGltt7v514gonZRNUYQvr8.jpg?quality=95&as=32x30,48x44,72x67,108x100,160x148,240x222,360x333,480x444,540x500,640x593,720x667,879x814&from=bu&u=vAUwHIonMTMsCpfkpPdChKm_URTi2zcWQwXoPcz8XY4&cs=879x0" alt="Вятский Иван-чай логотип">
+                </div>
+                <div class="logo-text">Вятский Иван-Чай <span>натуральные сборы</span></div>
+            </div>
+            <div class="nav">
+                <a href="#">Главная</a>
+                <a href="#">Сборы</a>
+                <a href="#contacts">Контакты</a>
+                <a href="#">Конструктор</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="container">
+                <h1>Вятский Иван-Чай — сила природы<br>в каждом глотке</h1>
+                <p>Иван-чай издавна известен своими полезными свойствами, мудрые люди использовали и используют этот чай для приготовления чудесного напитка. Всё собираю вручную на чистых полянах Вятского края.</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="intro-text">
+                <p>Натуральный ферментированный чай из кипрея. Чистая сила русского леса, богатство вкусов и полезных трав.</p>
+            </div>
+
+            <div class="section-title">Натуральные сборы</div>
+            <div class="section-sub">я предлагаю сборы на любой вкус</div>
+
+            <div class="cards-grid">
+                <div class="tea-card">
+                    <div class="tea-title">Иван-Чай + лист смородины</div>
+                    <div class="tea-desc">
+                        <p>Сочный смородиновый аромат и бархатистая мягкость кипрея создают неповторимый купаж.</p>
+                        <div class="tea-feature">Польза в каждой чашке:</div>
+                        <ul><li>Укрепление иммунитета</li><li>Поддержка организма</li><li>Насыщение витаминами</li></ul>
+                        <div class="order-hint">Попробуйте сейчас</div>
+                    </div>
+                </div>
+
+                <div class="tea-card">
+                    <div class="tea-title">Иван-Чай + мята</div>
+                    <div class="tea-desc">
+                        <p>Свежий дуэт здоровья: Иван-чай с мятой – ваш идеальный компаньон для любого времени суток.</p>
+                        <div class="tea-feature">Натуральный коктейль из целебных свойств:</div>
+                        <ul><li>Успокаивает и расслабляет</li><li>Поддерживает иммунитет</li><li>Помогает пищеварению</li></ul>
+                        <div class="order-hint">Попробуйте прямо сейчас</div>
+                    </div>
+                </div>
+
+                <div class="tea-card">
+                    <div class="tea-title">Иван-Чай + душица</div>
+                    <div class="tea-desc">
+                        <p>Особый рецепт уюта: Иван-чай с душицей – напиток, согревающий душу и тело.</p>
+                        <div class="tea-feature">Целебная сила двух трав:</div>
+                        <ul><li>Успокаивает и расслабляет</li><li>Укрепляет иммунитет</li><li>Улучшает настроение</li></ul>
+                        <div class="order-hint">Откройте магию чаепития</div>
+                    </div>
+                </div>
+
+                <div class="tea-card">
+                    <div class="tea-title">Иван-Чай + клевер</div>
+                    <div class="tea-desc">
+                        <p>Необычное сочетание благородного кипрея и медоносного клевера дарит неповторимый сладковатый вкус.</p>
+                        <div class="tea-feature">Двойная польза для организма:</div>
+                        <ul><li>Насыщает витаминами</li><li>Укрепляет иммунитет</li><li>Очищает организм</li></ul>
+                        <div class="order-hint">Попробуйте сладковатый вкус</div>
+                    </div>
+                </div>
+
+                <div class="tea-card">
+                    <div class="tea-title">Иван-Чай + ягодный микс</div>
+                    <div class="tea-desc">
+                        <p>Лесные ягоды: черника, клюква, малина, земляника в компании с иван-чаем.</p>
+                        <div class="tea-feature">Яркий вкус и аромат:</div>
+                        <ul><li>Витаминный заряд</li><li>Природная сладость</li><li>Противовоспалительное действие</li></ul>
+                        <div class="order-hint">Ягодное наслаждение</div>
+                    </div>
+                </div>
+
+                <div class="tea-card constructor-card">
+                    <div class="tea-title">Сбор‑конструктор</div>
+                    <div class="tea-desc">
+                        <p>Вы сами составляете сбор из любимых трав: кипрей, душица, мята, смородина, клевер, зверобой, иван-да-марья, чабрец, липа, шиповник — создайте идеальную композицию.</p>
+                        <p>Напишите мне, и мы подберём уникальный микс специально для вас.</p>
+                        <div class="order-hint">Индивидуальная упаковка</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="contacts" class="contact-section">
+                <h3>Свяжитесь со мной любым удобным способом</h3>
+                <p>Расскажу о свойствах, помогу с выбором, соберём ваш идеальный чай.</p>
+                <div class="contact-methods">
+                    <a href="tel:+79617476227" class="contact-item"><i class="fas fa-phone-alt"></i> +7 961 747 62 27</a>
+                    <a href="mailto:Ivanshevbest@gmail.com" class="contact-item"><i class="fas fa-envelope"></i> ivanshevbest@gmail.com</a>
+                    <a href="https://max.ru/u/f9LHodD0cOJBEn3tZj3ZAKOf5YW-UOFRSE2vaYubtXIkJvc6Oobx7o198kA" class="contact-item contact-max" target="_blank"><i class="fas fa-comment"></i> MAX</a>
+                    <a href="https://vk.ru/id750554649" class="contact-item contact-vk" target="_blank"><i class="fab fa-vk"></i> ВКонтакте</a>
+                </div>
+                <div style="margin-top: 28px; font-size: 15px; color:#E3C6FF;">Ручной сбор трав, ферментация по традиционной технологии. Отвечаю лично.</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Вятский Иван-Чай — сила природы в каждом глотке. Натуральные сборы без искусственных добавок.</p>
+            <p style="margin-top: 8px;">© Вахрушев И.Г. 2026 г. Рекомендую уточнить наличие товара по контактам указанным выше. Звонить с 15:00 до 22:00.</p>
+        </div>
+    </footer>
+</body>
+</html>
